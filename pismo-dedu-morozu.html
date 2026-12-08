@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письмо Деду Морозу</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1736;--night2:#1b2a5c;--snow:#f4f8ff;--gold:#ffcf5c;--red:#e5384f;--pine:#1f7a57;--paper:#fffaf0;--ink:#2a2f4a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:var(--snow);font-family:'Marck Script','Segoe Script','Comic Sans MS',cursive;min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+.game{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
+h1{font-family:'Pacifico','Segoe Script',cursive;font-weight:400;font-size:clamp(28px,7vw,52px);color:var(--gold);line-height:1.2;text-shadow:0 0 24px rgba(255,207,92,.45)}
+.hint{font-size:clamp(20px,4.5vw,28px);margin:10px 0 6px}
+.count{font-size:22px;color:var(--gold);min-height:32px}
+svg.tree{width:min(86vw,380px);height:auto;margin-top:8px;overflow:visible}
+.bauble{cursor:pointer;transition:transform .2s}
+.bauble circle{fill:#4a5380;stroke:#8d97c9;stroke-width:2;transition:fill .25s,filter .25s}
+.bauble:hover{transform:scale(1.12);transform-box:fill-box;transform-origin:center}
+.bauble:focus-visible{outline:none}
+.bauble:focus-visible circle{stroke:#fff;stroke-width:4}
+.bauble.on circle{filter:drop-shadow(0 0 10px var(--c));stroke:#fff}
+#star{fill:#6b6f94;transition:fill .5s,filter .5s}
+#star.on{fill:var(--gold);filter:drop-shadow(0 0 18px var(--gold))}
+.open{margin-top:18px;font-family:'Pacifico',cursive;font-size:22px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;display:none;box-shadow:0 0 0 0 rgba(229,56,79,.7);animation:pulse 1.6s infinite}
+.open.show{display:inline-block}
+.open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(229,56,79,0)}100%{box-shadow:0 0 0 0 rgba(229,56,79,0)}}
+.letter-wrap{display:none;padding:40px 16px 80px;justify-content:center}
+.letter-wrap.show{display:flex}
+.letter{max-width:640px;width:100%;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(24px,6vw,48px);font-size:clamp(22px,4.6vw,28px);line-height:1.55;box-shadow:0 18px 60px rgba(0,0,0,.45);border-top:10px solid var(--red);position:relative;animation:unfold .9s ease-out both;transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+.letter .to{font-family:'Pacifico',cursive;font-size:1.05em;color:var(--red);margin-bottom:14px}
+.letter p{margin-bottom:14px}
+.letter .sign{text-align:right;margin-top:22px;font-size:1.15em}
+.letter .sign b{font-family:'Pacifico',cursive;font-weight:400;color:var(--pine)}
+.letter .wish{background:#fff0c9;border-left:5px solid var(--gold);padding:10px 14px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.open{animation:none}.letter{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section class="game" id="game">
+  <h1>Абика, ты теперь Дед Мороз!</h1>
+  <p class="hint">Зажги все огоньки на ёлке, и я отдам тебе письмо</p>
+  <p class="count" id="count" aria-live="polite">Огоньков: 0 из 6</p>
+
+  <svg class="tree" viewBox="0 0 300 360" role="group" aria-label="Новогодняя ёлка">
+    <polygon id="star" points="150,6 160,34 190,34 166,52 175,80 150,63 125,80 134,52 110,34 140,34"/>
+    <polygon points="150,50 215,140 85,140" fill="#1f7a57"/>
+    <polygon points="150,100 240,215 60,215" fill="#26905f"/>
+    <polygon points="150,170 265,300 35,300" fill="#1f7a57"/>
+    <rect x="132" y="300" width="36" height="42" fill="#7a4a2a"/>
+    <g id="baubles">
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 1" style="--c:#ff4d6d"><circle cx="150" cy="118" r="13" data-c="#ff4d6d"/></g>
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 2" style="--c:#ffcf5c"><circle cx="112" cy="178" r="14" data-c="#ffcf5c"/></g>
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 3" style="--c:#5cd6ff"><circle cx="188" cy="190" r="14" data-c="#5cd6ff"/></g>
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 4" style="--c:#ffcf5c"><circle cx="78" cy="268" r="15" data-c="#ffcf5c"/></g>
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 5" style="--c:#ff4d6d"><circle cx="150" cy="250" r="15" data-c="#ff4d6d"/></g>
+      <g class="bauble" tabindex="0" role="button" aria-label="Огонёк 6" style="--c:#b48cff"><circle cx="222" cy="272" r="15" data-c="#b48cff"/></g>
+    </g>
+  </svg>
+
+  <button class="open" id="open" type="button">Открыть письмо</button>
+</section>
+
+<section class="letter-wrap" id="letterWrap">
+  <article class="letter">
+    <p class="to">Дорогой Дедушка Мороз, моя Абика!</p>
+    <p>Я знаю, что в этом году Дедушкой Морозом будешь ты. Поэтому пишу тебе самое тёплое письмо, на которое только способен.</p>
+    <p class="wish">Я очень хочу, чтобы подарок был не деньгами, а чем-нибудь, что ты выберешь сама, от души. Мне будет приятно любой подарок: главное, что он от тебя и что ты думала обо мне, пока его выбирала.</p>
+    <p>А ещё у меня есть самое важное желание: чтобы ты была здорова, весела и почаще улыбалась. Это для меня лучший подарок.</p>
+    <p>Спасибо тебе за всё, что ты для меня делаешь. С Новым годом, с новым счастьем!</p>
+    <p class="sign">Твой внук<br><b>Амир</b></p>
+  </article>
+</section>
+
+<script>
+(function(){
+  var baubles=document.querySelectorAll('.bauble'),lit=0,total=baubles.length;
+  var count=document.getElementById('count'),star=document.getElementById('star'),
+      openBtn=document.getElementById('open'),wrap=document.getElementById('letterWrap');
+  function light(b){
+    if(b.classList.contains('on'))return;
+    b.classList.add('on');
+    var c=b.querySelector('circle');c.style.fill=c.getAttribute('data-c');
+    lit++;
+    if(lit<total){count.textContent='Огоньков: '+lit+' из '+total}
+    else{count.textContent='Ёлка сияет! С Новым годом!';star.classList.add('on');openBtn.classList.add('show');burst()}
+  }
+  baubles.forEach(function(b){
+    b.addEventListener('click',function(){light(b)});
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();light(b)}});
+  });
+  openBtn.addEventListener('click',function(){
+    wrap.classList.add('show');
+    openBtn.style.display='none';
+    setTimeout(function(){wrap.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  });
+
+  /* снег и салют на одном холсте */
+  var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),W,H,flakes=[],sparks=[];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var i=0;i<90;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
+  function burst(){
+    if(reduce)return;
+    var cols=['#ffcf5c','#ff4d6d','#5cd6ff','#b48cff','#ffffff'];
+    for(var k=0;k<3;k++){
+      var cx=W*(.2+Math.random()*.6),cy=H*(.2+Math.random()*.35);
+      for(var j=0;j<42;j++){var a=Math.PI*2*j/42,s=2+Math.random()*3;
+        sparks.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[(Math.random()*cols.length)|0]})}
+    }
+  }
+  function tick(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    flakes.forEach(function(f){
+      f.y+=f.v;f.x+=Math.sin(t/1200+f.d)*.4;
+      if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    });
+    sparks=sparks.filter(function(p){return p.l>0});
+    sparks.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l-=.015;
+      ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,6.283);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(tick);
+  }
+  if(reduce){tick(0)}else{requestAnimationFrame(tick)}
+})();
+</script>
+</body>
+</html>
